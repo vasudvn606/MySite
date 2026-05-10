@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A cinematic one-page portfolio for Vasudevan Sriram, inspired by the Nisarg-style walkthrough and rebuilt around Vasudevan's AI, automation, and enterprise transformation experience.">
+  <title>Vasudevan Sriram | AI &amp; Automation Strategist</title>
+  <style>
+:root {
+  --bg: #070b12;
+  --bg-2: #0b111b;
+  --panel: rgba(12, 18, 28, 0.9);
+  --panel-soft: rgba(255, 255, 255, 0.04);
+  --border: rgba(255, 255, 255, 0.12);
+  --text: #eef3f8;
+  --muted: #9aa9bd;
+  --accent: #67ead7;
+  --accent-2: #d77cff;
+  --accent-warm: #ff9d75;
+  --shadow: 0 26px 80px rgba(0, 0, 0, 0.42);
+  --header-height: 82px;
+  --content-left: 94px;
+  --content-right: 94px;
+  --display-font: "Bahnschrift", "Aptos Display", "Segoe UI", sans-serif;
+  --body-font: "Aptos", "Segoe UI", "Trebuchet MS", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 16% 24%, rgba(103, 234, 215, 0.12), transparent 24%),
+    radial-gradient(circle at 84% 48%, rgba(215, 124, 255, 0.12), transparent 24%),
+    linear-gradient(160deg, #060910 0%, #090e17 42%, #0b111b 100%);
+  color: var(--text);
+  font-family: var(--body-font);
+  overflow-x: hidden;
+}
+
+body.nav-open {
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+#starfield,
+.grain-layer,
+.ambient-gradient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+#starfield {
+  z-index: -4;
+}
+
+.grain-layer {
+  z-index: -3;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.85'/%3E%3C/svg%3E");
+}
+
+.ambient-gradient {
+  z-index: -2;
+  filter: blur(56px);
+}
+
+.ambient-gradient-a {
+  background: radial-gradient(circle at 26% 16%, rgba(103, 234, 215, 0.18), transparent 28%);
+}
+
+.ambient-gradient-b {
+  background: radial-gradient(circle at 82% 58%, rgba(215, 124, 255, 0.2), transparent 30%);
+}
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-height);
+  padding: 18px 32px 16px 20px;
+  background: linear-gradient(180deg, rgba(7, 11, 18, 0.96), rgba(7, 11, 18, 0.34));
+  backdrop-filter: blur(14px);
+}
+
+.brand {
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  font-family: var(--display-font);
+  font-size: 0.84rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.site-nav a {
+  position: relative;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  transform: scaleX(0);
+  transition: transform 180ms ease;
+}
+
+.site-nav a:hover::after,
+.site-nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.menu-toggle {
+  display: none;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  margin: 4px auto;
+  background: var(--text);
+}
+
+.social-rail,
+.resume-rail {
+  position: fixed;
+  z-index: 20;
+}
+
+.social-rail {
+  left: 18px;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transform: translateY(-50%);
+}
+
+.rail-link {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(10, 15, 24, 0.76);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  transition: transform 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.rail-link:hover,
+.rail-link:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(103, 234, 215, 0.38);
+  color: var(--accent);
+}
+
+.rail-link svg,
+.contact-link svg,
+.project-link svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.contact-link-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.resume-rail {
+  right: 18px;
+  bottom: 56px;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.58);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-transform: uppercase;
+  letter-spacing: 0.4em;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.resume-rail:hover,
+.resume-rail:focus-visible {
+  color: var(--accent);
+}
+
+.page-shell {
+  padding-top: calc(var(--header-height) + 16px);
+}
+
+.panel {
+  position: relative;
+  min-height: 100vh;
+  padding: 26px var(--content-right) 56px var(--content-left);
+  scroll-margin-top: calc(var(--header-height) + 18px);
+}
+
+.panel-line {
+  position: absolute;
+  top: 0;
+  left: var(--content-left);
+  right: var(--content-right);
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.08));
+}
+
+.hero-grid,
+.about-grid,
+.experience-grid,
+.work-shell,
+.ask-grid {
+  min-height: calc(100vh - var(--header-height) - 84px);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.78fr);
+  gap: 54px;
+  align-items: center;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.hero-name,
+.section-title {
+  margin: 0;
+  font-family: var(--display-font);
+  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 0.92;
+}
+
+.hero-name {
+  font-size: clamp(3.1rem, 6vw, 6.4rem);
+}
+
+.section-title {
+  font-size: clamp(2.8rem, 5vw, 5.2rem);
+}
+
+.section-title.compact {
+  max-width: 10ch;
+}
+
+.hero-intro,
+.section-intro,
+.contact-copy p,
+.contact-copy li,
+.timeline-item p,
+.chat-status {
+  color: var(--muted);
+  line-height: 1.72;
+  font-size: 1rem;
+}
+
+.hero-intro {
+  max-width: 34ch;
+  margin: 22px 0 0;
+}
+
+.stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.stat-pill {
+  min-width: 154px;
+  padding: 15px 16px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.stat-pill strong,
+.stat-pill span {
+  display: block;
+}
+
+.stat-pill strong {
+  font-size: 0.98rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.stat-pill span {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hero-focus {
+  max-width: 28rem;
+}
+
+.hero-role {
+  margin: 0;
+  font-family: var(--display-font);
+  font-size: clamp(2.2rem, 4vw, 4.9rem);
+  line-height: 0.95;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-role span,
+.hero-role strong {
+  display: block;
+}
+
+.hero-role strong {
+  margin-top: 12px;
+  color: var(--accent);
+}
+
+.signal-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.signal-item {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.signal-item::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  margin-top: 7px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 18px rgba(103, 234, 215, 0.34);
+}
+
+.signal-item span {
+  color: var(--muted);
+  line-height: 1.64;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 1040px;
+  gap: 32px;
+  align-items: center;
+}
+
+.about-copy {
+  max-width: 920px;
+}
+
+.about-paragraphs {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.about-paragraphs p {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.74;
+}
+
+.about-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.about-card {
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(103, 234, 215, 0.24);
+  background: rgba(103, 234, 215, 0.08);
+  color: #defbf5;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.52;
+}
+
+.experience-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.86fr) minmax(0, 1.14fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.experience-heading {
+  position: sticky;
+  top: 128px;
+}
+
+.lead-experience {
+  margin-top: 28px;
+  padding: 22px 24px;
+  border-radius: 28px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: var(--shadow);
+}
+
+.lead-period {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.lead-experience h3,
+.work-copy h3,
+.work-preview-card h4,
+.timeline-item h3 {
+  margin: 0 0 10px;
+  font-family: var(--display-font);
+  font-size: 1.8rem;
+  letter-spacing: 0.04em;
+}
+
+.lead-company,
+.timeline-company {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.lead-meta,
+.timeline-meta {
+  margin-bottom: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.timeline {
+  display: grid;
+  gap: 22px;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 124px 1fr;
+  gap: 22px;
+  padding-left: 22px;
+  border-left: 1px solid rgba(103, 234, 215, 0.3);
+}
+
+.timeline-period {
+  font-family: var(--display-font);
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  line-height: 1.16;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.work-shell {
+  display: grid;
+  gap: 32px;
+  align-content: center;
+}
+
+.project-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.project-card {
+  min-height: 260px;
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: 26px 28px;
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02)),
+    rgba(12, 18, 28, 0.92);
+  box-shadow: var(--shadow);
+}
+
+.project-card h3 {
+  margin: 0;
+  font-family: var(--display-font);
+  font-size: 1.7rem;
+  letter-spacing: 0.04em;
+}
+
+.project-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.project-meta span {
+  padding: 7px 10px;
+  border: 1px solid rgba(103, 234, 215, 0.2);
+  border-radius: 999px;
+  color: #defbf5;
+  background: rgba(103, 234, 215, 0.08);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.project-link,
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.project-link {
+  margin-top: auto;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.76rem;
+}
+
+.project-link:hover,
+.project-link:focus-visible,
+.contact-link:hover,
+.contact-link:focus-visible {
+  color: var(--accent);
+}
+
+.ask-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.82fr) minmax(0, 1.18fr);
+  gap: 42px;
+  align-items: start;
+}
+
+.ask-photo-card {
+  width: min(100%, 250px);
+  margin-bottom: 20px;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow);
+}
+
+.ask-photo-card img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.assistant-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.assistant-badge::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-warm));
+  box-shadow: 0 0 14px rgba(103, 234, 215, 0.36);
+}
+
+.suggestion-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.suggestion-chip,
+.secondary-button,
+.primary-button {
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.suggestion-chip {
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+}
+
+.suggestion-chip:hover,
+.suggestion-chip:focus-visible,
+.secondary-button:hover,
+.secondary-button:focus-visible,
+.primary-button:hover,
+.primary-button:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(103, 234, 215, 0.36);
+}
+
+.chat-panel {
+  border: 1px solid var(--border);
+  border-radius: 34px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02)),
+    rgba(11, 18, 29, 0.94);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.chat-log {
+  display: grid;
+  gap: 14px;
+  min-height: 360px;
+  max-height: 460px;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.message-row {
+  display: flex;
+}
+
+.message-row.user {
+  justify-content: flex-end;
+}
+
+.message-bubble {
+  max-width: min(80%, 640px);
+  padding: 14px 16px;
+  border-radius: 22px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.message-row.assistant .message-bubble {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.message-row.user .message-bubble {
+  background: rgba(103, 234, 215, 0.12);
+  border: 1px solid rgba(103, 234, 215, 0.18);
+}
+
+.chat-form {
+  padding: 0 24px 24px;
+}
+
+.chat-form textarea {
+  width: 100%;
+  min-height: 102px;
+  padding: 16px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  resize: vertical;
+}
+
+.chat-form textarea:focus-visible {
+  outline: 2px solid rgba(103, 234, 215, 0.3);
+  outline-offset: 2px;
+}
+
+.chat-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.secondary-button,
+.primary-button {
+  padding: 12px 20px;
+}
+
+.secondary-button {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+}
+
+.primary-button {
+  background: linear-gradient(135deg, rgba(103, 234, 215, 0.18), rgba(255, 157, 117, 0.16));
+  color: var(--text);
+}
+
+.contact-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.82fr;
+  gap: 30px;
+  padding: 38px;
+  border-radius: 36px;
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02)),
+    rgba(12, 18, 28, 0.94);
+  box-shadow: var(--shadow);
+}
+
+.contact-copy h2 {
+  margin: 0 0 18px;
+  font-family: var(--display-font);
+  font-size: 2.4rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.label {
+  margin: 16px 0 10px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.contact-copy p,
+.contact-copy li {
+  margin: 0 0 10px;
+}
+
+.contact-copy a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.contact-copy a:hover,
+.contact-copy a:focus-visible {
+  color: var(--accent);
+}
+
+.contact-copy ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
+}
+
+.footer-mark {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  #starfield {
+    display: none;
+  }
+}
+
+@media (max-width: 1280px) {
+  :root {
+    --content-left: 80px;
+    --content-right: 80px;
+  }
+
+  .hero-grid,
+  .about-grid,
+  .experience-grid,
+  .ask-grid,
+  .contact-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-heading {
+    position: static;
+  }
+
+}
+
+@media (max-width: 900px) {
+  :root {
+    --content-left: 22px;
+    --content-right: 22px;
+  }
+
+  .site-header {
+    padding: 16px 18px 14px;
+  }
+
+  .menu-toggle {
+    display: inline-block;
+  }
+
+  .site-nav {
+    position: fixed;
+    top: calc(var(--header-height) - 6px);
+    left: 18px;
+    right: 18px;
+    display: grid;
+    gap: 8px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    background: rgba(8, 13, 22, 0.96);
+    transform: scale(0.98);
+    transform-origin: top;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease, transform 180ms ease;
+  }
+
+  body.nav-open .site-nav {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+  }
+
+  .site-nav a {
+    padding: 10px 0;
+  }
+
+  .social-rail,
+  .resume-rail {
+    display: none;
+  }
+
+  .panel {
+    min-height: auto;
+    padding-top: 24px;
+    padding-bottom: 42px;
+  }
+
+  .panel-line {
+    left: 22px;
+    right: 22px;
+  }
+
+  .hero-name {
+    font-size: clamp(2.6rem, 12vw, 4.3rem);
+  }
+
+  .section-title {
+    font-size: clamp(2.2rem, 12vw, 4rem);
+  }
+
+  .about-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-row,
+  .chat-actions {
+    flex-direction: column;
+  }
+
+  .timeline-item {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .contact-panel {
+    padding: 28px 22px;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="grain-layer" aria-hidden="true"></div>
+  <div class="ambient-gradient ambient-gradient-a" aria-hidden="true"></div>
+  <div class="ambient-gradient ambient-gradient-b" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Go to home">
+      <span class="brand-mark" id="brandMark">VS</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="site-nav" id="siteNav" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#ask">Ask</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <aside class="social-rail" id="socialRail" aria-label="Social links"></aside>
+  <a class="resume-rail" id="resumeRail" href="Vasudevan_Sriram_Resume.pdf" download>Resume</a>
+
+  <main class="page-shell">
+    <section class="panel hero-panel reveal is-visible" id="home">
+      <div class="panel-line"></div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" id="heroEyebrow"></p>
+          <h1 class="hero-name" id="heroName"></h1>
+          <p class="hero-intro" id="heroIntro"></p>
+          <div class="stat-row" id="heroStats"></div>
+        </div>
+
+        <div class="hero-focus">
+          <p class="eyebrow">Current focus</p>
+          <h2 class="hero-role">
+            <span id="heroRoleLead"></span>
+            <strong id="heroRoleFocus"></strong>
+          </h2>
+          <div class="signal-list" id="heroSignals"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel about-panel reveal" id="about">
+      <div class="panel-line"></div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p class="eyebrow" id="aboutKicker"></p>
+          <h2 class="section-title" id="aboutTitle"></h2>
+          <p class="section-intro" id="aboutIntro"></p>
+          <div class="about-paragraphs" id="aboutParagraphs"></div>
+          <div class="about-card-grid" id="aboutCards"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel experience-panel reveal" id="experience">
+      <div class="panel-line"></div>
+      <div class="experience-grid">
+        <div class="experience-heading">
+          <p class="eyebrow" id="experienceKicker"></p>
+          <h2 class="section-title compact" id="experienceTitle"></h2>
+          <article class="lead-experience" id="leadExperience"></article>
+        </div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
+    <section class="panel work-panel reveal" id="work">
+      <div class="panel-line"></div>
+      <div class="work-shell">
+        <div class="work-header">
+          <p class="eyebrow" id="workKicker"></p>
+          <h2 class="section-title compact" id="workTitle"></h2>
+          <p class="project-status" id="projectStatus"></p>
+        </div>
+
+        <div class="project-grid" id="projectGrid"></div>
+      </div>
+    </section>
+
+    <section class="panel ask-panel reveal" id="ask">
+      <div class="panel-line"></div>
+      <div class="ask-grid">
+        <div class="ask-copy">
+          <div class="ask-photo-card">
+            <img id="askPhoto" src="" alt="Portrait of Vasudevan Sriram">
+          </div>
+          <p class="eyebrow" id="askKicker"></p>
+          <h2 class="section-title compact" id="askTitle"></h2>
+          <p class="section-intro" id="askIntro"></p>
+          <div class="assistant-badge">Live portfolio assistant</div>
+          <div class="suggestion-list" id="suggestionList"></div>
+        </div>
+
+        <div class="chat-panel">
+          <div class="chat-log" id="chatLog" aria-live="polite"></div>
+          <form class="chat-form" id="chatForm">
+            <label class="sr-only" for="chatInput">Ask a question</label>
+            <textarea id="chatInput" name="message" rows="3" maxlength="1200" placeholder="Ask about AI, UiPath, experience, leadership, or contact details..."></textarea>
+            <div class="chat-actions">
+              <button class="secondary-button" id="resetChat" type="button">Reset chat</button>
+              <button class="primary-button" type="submit">Ask assistant</button>
+            </div>
+            <p class="chat-status" id="chatStatus"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel contact-panel-wrap reveal" id="contact">
+      <div class="panel-line"></div>
+      <div class="contact-panel" id="contactPanel"></div>
+    </section>
+  </main>
+
+  <script>
+const profile = {
+  "site": {
+    "title": "Vasudevan Sriram | AI & Automation Strategist",
+    "description": "A cinematic one-page portfolio for Vasudevan Sriram, inspired by the Nisarg-style walkthrough and rebuilt around Vasudevan's AI, automation, and enterprise transformation experience.",
+    "year": 2026
+  },
+  "person": {
+    "name": "Vasudevan Sriram",
+    "initials": "VS",
+    "location": "Chennai, Tamil Nadu, India",
+    "email": "Vasudevan_mca@yahoo.co.in",
+    "phone": "9629277237",
+    "linkedin": "https://www.linkedin.com/in/vasudevan-sriram-64001231",
+    "github": "https://github.com/vasudvn606",
+    "photo": "Vasudevan_Sriram_Portrait.jpg",
+    "resume": "Vasudevan_Sriram_Resume.pdf",
+    "whatsapp": "https://wa.me/919629277237",
+    "phoneDisplay": "+91 96292 77237",
+    "phoneLink": "+919629277237"
+  },
+  "hero": {
+    "eyebrow": "Hello! I'm",
+    "headline": [
+      "VASUDEVAN",
+      "SRIRAM"
+    ],
+    "intro": "Vice President focused on AI, automation, and enterprise transformation for delivery-heavy organizations.",
+    "roleLead": "Vice President",
+    "roleFocus": [
+      "AI &",
+      "AUTOMATION",
+      "STRATEGIST"
+    ],
+    "signals": [
+      "13+ years across software, automation, consulting, and transformation",
+      "Practical execution across UiPath, AI, Python, SQL, VBA, and reporting automation",
+      "Leadership experience spanning BNY, Atos, and enterprise process modernization"
+    ],
+    "quickStats": [
+      {
+        "label": "Experience",
+        "value": "13+ years"
+      },
+      {
+        "label": "Current role",
+        "value": "Vice President"
+      },
+      {
+        "label": "Core lens",
+        "value": "AI + Automation"
+      }
+    ]
+  },
+  "about": {
+    "kicker": "About Me",
+    "title": "Built for enterprise change",
+    "intro": "I work where AI strategy, intelligent automation, enterprise operations, and execution discipline meet.",
+    "paragraphs": [
+      "My background spans web development, consulting, RPA solutioning, reporting automation, and leadership roles that focus on making enterprise delivery faster, cleaner, and more scalable.",
+      "I connect automation and AI to real business workflows, not just isolated experiments. That means building repeatable operating patterns, reducing manual friction, improving governance, and making outcomes measurable.",
+      "Across BNY, Atos, and earlier engineering roles, my work has consistently centered on solving process pain, improving delivery quality, and helping teams adopt technology in ways that are practical and sustainable."
+    ],
+    "cards": [
+      "13+ years across software, automation, and enterprise transformation",
+      "Vice President at BNY leading AI and automation initiatives",
+      "UiPath, AI, Python, SQL, VBA, reporting, and process design",
+      "Enterprise delivery experience across BNY and Atos"
+    ]
+  },
+  "experience": {
+    "kicker": "Career Path",
+    "titleLines": [
+      "My career &",
+      "experience"
+    ],
+    "lead": {
+      "period": "2025-NOW",
+      "role": "Vice President",
+      "company": "BNY",
+      "meta": "Chennai - Hybrid",
+      "summary": "Leading AI, RPA, automation, and digital transformation initiatives with a focus on operational excellence, enterprise process optimization, and practical adoption at scale."
+    },
+    "items": [
+      {
+        "period": "2021-2025",
+        "role": "Lead Analyst",
+        "company": "BNY",
+        "meta": "Enterprise Delivery",
+        "summary": "Delivered automation outcomes across RPA, AI, agile delivery, and enterprise operations while improving process quality and execution visibility."
+      },
+      {
+        "period": "2018-2021",
+        "role": "Consultant / Associate Consultant",
+        "company": "Atos Global IT Solutions and Services",
+        "meta": "Automation Consulting",
+        "summary": "Designed UiPath solutions for reporting, finance workflows, SAP inputs, orchestrated bots, and high-volume service request processing."
+      },
+      {
+        "period": "2013-2018",
+        "role": "Web Developer",
+        "company": "Soft Source Technologies Pvt Ltd",
+        "meta": "Application Engineering",
+        "summary": "Built Python and MySQL applications, maintained web systems, troubleshot production issues, and supported hosted platforms."
+      }
+    ]
+  },
+  "work": {
+    "kicker": "Signature Work",
+    "title": "Signature Work",
+    "sourceLabel": "Fetched from public GitHub repositories, excluding MySite and Python-learn.",
+    "githubUser": "vasudvn606",
+    "excludedRepositories": [
+      "mysite",
+      "python-learn"
+    ],
+    "fallbackProjects": [
+      {
+        "name": "arthaflow-finance-tracker",
+        "html_url": "https://github.com/vasudvn606/arthaflow-finance-tracker",
+        "description": "Full-stack INR personal finance tracker built with FastAPI and React, featuring email-verified signup/login, income and expense tracking, custom categories, bills, savings goals, analytics, reminders, and dark/light themes.",
+        "language": "JavaScript",
+        "pushed_at": "2026-05-09T20:50:18Z"
+      },
+      {
+        "name": "stock_analayzer",
+        "html_url": "https://github.com/vasudvn606/stock_analayzer",
+        "description": "Public GitHub project by Vasudevan Sriram.",
+        "language": "JavaScript",
+        "pushed_at": "2026-05-10T18:02:04Z"
+      },
+      {
+        "name": "portfolio_builder",
+        "html_url": "https://github.com/vasudvn606/portfolio_builder",
+        "description": "Public GitHub project by Vasudevan Sriram.",
+        "language": "JavaScript",
+        "pushed_at": "2026-05-10T18:10:53Z"
+      },
+      {
+        "name": "copilot",
+        "html_url": "https://github.com/vasudvn606/copilot",
+        "description": "Public GitHub project by Vasudevan Sriram.",
+        "language": "HTML",
+        "pushed_at": "2026-05-10T19:31:08Z"
+      }
+    ],
+    "slides": [
+      {
+        "number": "01",
+        "eyebrow": "Enterprise AI",
+        "title": "AI & Automation Strategy",
+        "subtitle": "Transformation planning for enterprise operating models",
+        "details": [
+          "AI roadmap and automation opportunity shaping",
+          "Execution model alignment across business and delivery",
+          "Governance, reporting, and change adoption planning"
+        ],
+        "cardTitle": "AI & Automation Strategy",
+        "cardBlurb": "Connecting AI, automation, and enterprise priorities into practical transformation plans."
+      },
+      {
+        "number": "02",
+        "eyebrow": "UiPath Delivery",
+        "title": "UiPath Automation Programs",
+        "subtitle": "Scalable bot delivery for reporting, finance, and operational workflows",
+        "details": [
+          "UiPath solution design and orchestration",
+          "Reusable workflow design for enterprise operations",
+          "SAP, reporting, and service-request automation"
+        ],
+        "cardTitle": "UiPath Automation Programs",
+        "cardBlurb": "Building repeatable, governed automation delivery for enterprise teams."
+      },
+      {
+        "number": "03",
+        "eyebrow": "Operational Excellence",
+        "title": "Process Optimization",
+        "subtitle": "Reducing friction across delivery-heavy processes",
+        "details": [
+          "Manual effort reduction and turnaround improvement",
+          "Reporting modernization and data-backed execution",
+          "Workflow cleanup with measurable operating gains"
+        ],
+        "cardTitle": "Process Optimization",
+        "cardBlurb": "Turning repetitive enterprise patterns into cleaner and more resilient execution."
+      },
+      {
+        "number": "04",
+        "eyebrow": "Leadership",
+        "title": "Transformation Leadership",
+        "subtitle": "Driving practical adoption across teams and stakeholders",
+        "details": [
+          "Cross-functional delivery leadership",
+          "Change enablement and execution discipline",
+          "Enterprise modernization with long-term sustainability"
+        ],
+        "cardTitle": "Transformation Leadership",
+        "cardBlurb": "Helping teams adopt AI and automation in ways that last."
+      }
+    ]
+  },
+  "ask": {
+    "kicker": "Portfolio Assistant",
+    "title": "Ask Me Anything",
+    "intro": "A live portfolio assistant for recruiters, hiring managers, and transformation leaders to ask about my AI, automation, UiPath, enterprise delivery, leadership background, and GitHub projects.",
+    "suggestions": [
+      "What are Vasudevan's core strengths?",
+      "Summarize his BNY experience.",
+      "How does he combine AI and automation?",
+      "What is his UiPath background?",
+      "Show me his GitHub projects.",
+      "How can I contact him?"
+    ],
+    "responses": {
+      "strengths": "Vasudevan's core strengths are AI and automation strategy, UiPath delivery, process optimization, enterprise reporting automation, and leading practical transformation across operations-heavy environments.",
+      "bny": "At BNY, Vasudevan has worked from Lead Analyst to Vice President, focusing on AI, RPA, automation, and digital transformation with a strong operational and enterprise delivery lens.",
+      "ai": "He combines AI and automation by linking technology to real workflows. The goal is not isolated experiments, but governed execution, better decision support, reduced manual effort, and scalable operating patterns.",
+      "uipath": "His UiPath background includes automation design for reporting, finance processes, SAP-related workflows, orchestrated bots, and high-volume service-request automation.",
+      "contact": "You can reach Vasudevan at Vasudevan_mca@yahoo.co.in, WhatsApp at +91 96292 77237, or connect through LinkedIn and GitHub. He is based in Chennai, Tamil Nadu, India.",
+      "default": "Ask about Vasudevan's strengths, BNY experience, AI and automation approach, UiPath background, GitHub projects, leadership, or contact details."
+    }
+  },
+  "contact": {
+    "title": "Contact",
+    "connectLabel": "Connect",
+    "availabilityLabel": "Best Fit",
+    "footerLabel": "Portfolio for",
+    "availability": [
+      "AI and automation leadership conversations",
+      "Enterprise transformation and delivery roles",
+      "UiPath, process optimization, and operating model discussions"
+    ]
+  }
+};
+const resumeHref = "Vasudevan_Sriram_Resume.pdf";
+
+const state = {
+  profile,
+  chatLocked: false,
+  projects: profile.work.fallbackProjects.slice()
+};
+
+const elements = {
+  aboutCards: document.getElementById("aboutCards"),
+  aboutIntro: document.getElementById("aboutIntro"),
+  aboutKicker: document.getElementById("aboutKicker"),
+  aboutParagraphs: document.getElementById("aboutParagraphs"),
+  aboutTitle: document.getElementById("aboutTitle"),
+  askIntro: document.getElementById("askIntro"),
+  askKicker: document.getElementById("askKicker"),
+  askPhoto: document.getElementById("askPhoto"),
+  askTitle: document.getElementById("askTitle"),
+  brandMark: document.getElementById("brandMark"),
+  chatForm: document.getElementById("chatForm"),
+  chatInput: document.getElementById("chatInput"),
+  chatLog: document.getElementById("chatLog"),
+  chatStatus: document.getElementById("chatStatus"),
+  contactPanel: document.getElementById("contactPanel"),
+  experienceKicker: document.getElementById("experienceKicker"),
+  experienceTitle: document.getElementById("experienceTitle"),
+  heroEyebrow: document.getElementById("heroEyebrow"),
+  heroIntro: document.getElementById("heroIntro"),
+  heroName: document.getElementById("heroName"),
+  heroRoleFocus: document.getElementById("heroRoleFocus"),
+  heroRoleLead: document.getElementById("heroRoleLead"),
+  heroSignals: document.getElementById("heroSignals"),
+  heroStats: document.getElementById("heroStats"),
+  leadExperience: document.getElementById("leadExperience"),
+  menuToggle: document.getElementById("menuToggle"),
+  resetChat: document.getElementById("resetChat"),
+  resumeRail: document.getElementById("resumeRail"),
+  siteNav: document.getElementById("siteNav"),
+  socialRail: document.getElementById("socialRail"),
+  starfield: document.getElementById("starfield"),
+  suggestionList: document.getElementById("suggestionList"),
+  timeline: document.getElementById("timeline"),
+  projectGrid: document.getElementById("projectGrid"),
+  projectStatus: document.getElementById("projectStatus"),
+  workKicker: document.getElementById("workKicker"),
+  workTitle: document.getElementById("workTitle")
+};
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function formatRepoName(name) {
+  return String(name)
+    .replace(/[-_]+/g, " ")
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
+function formatDate(value) {
+  if (!value) {
+    return "Recently updated";
+  }
+  return new Intl.DateTimeFormat("en", {
+    month: "short",
+    day: "numeric",
+    year: "numeric"
+  }).format(new Date(value));
+}
+
+function icon(name) {
+  const icons = {
+    linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path><path d="M2 9h4v12H2z"></path><path d="M4 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"></path></svg>',
+    github: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.1-1.3-.3-2.6-1.2-3.6.2-1.1.2-2.3-.2-3.4 0 0-1 0-3.3 1.3a11.5 11.5 0 0 0-6 0C7 2 6 2 6 2c-.4 1.1-.4 2.3-.2 3.4A5.1 5.1 0 0 0 4.6 9c0 3.5 3 5.5 6 5.5-.4.4-.7 1.1-.8 1.8-.7.3-2.6.8-3.8-1.1 0 0-.7-1.2-2-1.3 0 0-1.3 0-.1.8 0 0 .8.4 1.4 2 0 0 .7 2.3 4.5 1.6V22"></path></svg>',
+    mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>',
+    whatsapp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.5-4.5A8.5 8.5 0 1 1 8 20z"></path><path d="M9 9c.4 2.4 2.1 4 4.5 4.8l1.4-1.2 2.1.5c.1 1-.2 1.8-1 2.4-4.1.5-8.1-2.8-8.8-6.9.5-.8 1.2-1.2 2.1-1z"></path></svg>',
+    external: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7"></path><path d="M10 14 21 3"></path><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"></path></svg>'
+  };
+  return icons[name] || "";
+}
+
+function renderProfileData() {
+  document.title = profile.site.title;
+  elements.brandMark.textContent = profile.person.initials;
+  elements.resumeRail.setAttribute("aria-label", "Download resume for " + profile.person.name);
+
+  elements.heroEyebrow.textContent = profile.hero.eyebrow;
+  elements.heroName.innerHTML = profile.hero.headline.join("<br>");
+  elements.heroIntro.textContent = profile.hero.intro;
+  elements.heroRoleLead.textContent = profile.hero.roleLead;
+  elements.heroRoleFocus.innerHTML = profile.hero.roleFocus.join("<br>");
+  elements.heroStats.innerHTML = profile.hero.quickStats.map((item) => `
+    <div class="stat-pill">
+      <strong>${escapeHtml(item.value)}</strong>
+      <span>${escapeHtml(item.label)}</span>
+    </div>
+  `).join("");
+  elements.heroSignals.innerHTML = profile.hero.signals.map((item) => `
+    <div class="signal-item"><span>${escapeHtml(item)}</span></div>
+  `).join("");
+
+  elements.aboutKicker.textContent = profile.about.kicker;
+  elements.aboutTitle.textContent = profile.about.title;
+  elements.aboutIntro.textContent = profile.about.intro;
+  elements.aboutParagraphs.innerHTML = profile.about.paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("");
+  elements.aboutCards.innerHTML = profile.about.cards.map((card) => `<article class="about-card">${escapeHtml(card)}</article>`).join("");
+
+  elements.experienceKicker.textContent = profile.experience.kicker;
+  elements.experienceTitle.innerHTML = profile.experience.titleLines.join("<br>");
+  const lead = profile.experience.lead;
+  elements.leadExperience.innerHTML = `
+    <span class="lead-period">${escapeHtml(lead.period)}</span>
+    <h3>${escapeHtml(lead.role)}</h3>
+    <span class="lead-company">${escapeHtml(lead.company)}</span>
+    <div class="lead-meta">${escapeHtml(lead.meta)}</div>
+    <p>${escapeHtml(lead.summary)}</p>
+  `;
+  elements.timeline.innerHTML = profile.experience.items.map((item) => `
+    <article class="timeline-item">
+      <div class="timeline-period">${escapeHtml(item.period).replace("-", "<br>")}</div>
+      <div>
+        <h3>${escapeHtml(item.role)}</h3>
+        <span class="timeline-company">${escapeHtml(item.company)}</span>
+        <div class="timeline-meta">${escapeHtml(item.meta)}</div>
+        <p>${escapeHtml(item.summary)}</p>
+      </div>
+    </article>
+  `).join("");
+
+  renderProjects(state.projects, false);
+  renderSocialRail(profile.person);
+
+  elements.askPhoto.src = profile.person.photo;
+  elements.askPhoto.alt = "Portrait of " + profile.person.name;
+  elements.askKicker.textContent = profile.ask.kicker;
+  elements.askTitle.textContent = profile.ask.title;
+  elements.askIntro.textContent = profile.ask.intro;
+  elements.suggestionList.innerHTML = profile.ask.suggestions.map((suggestion) => `
+    <button class="suggestion-chip" type="button">${escapeHtml(suggestion)}</button>
+  `).join("");
+
+  const contact = profile.contact;
+  const person = profile.person;
+  elements.contactPanel.innerHTML = `
+    <section class="contact-copy">
+      <h2>${escapeHtml(contact.title)}</h2>
+      <div class="label">${escapeHtml(contact.connectLabel)}</div>
+      <div class="contact-link-list">
+        <a class="contact-link" href="mailto:${escapeHtml(person.email)}">${icon("mail")}<span>${escapeHtml(person.email)}</span></a>
+        <a class="contact-link" href="${escapeHtml(person.whatsapp)}" target="_blank" rel="noreferrer">${icon("whatsapp")}<span>WhatsApp ${escapeHtml(person.phoneDisplay)}</span></a>
+        <a class="contact-link" href="${escapeHtml(person.github)}" target="_blank" rel="noreferrer">${icon("github")}<span>GitHub</span></a>
+        <a class="contact-link" href="${escapeHtml(person.linkedin)}" target="_blank" rel="noreferrer">${icon("linkedin")}<span>LinkedIn</span></a>
+      </div>
+      <div class="label">Location</div>
+      <p>${escapeHtml(person.location)}</p>
+    </section>
+    <section class="contact-copy">
+      <div class="label">${escapeHtml(contact.availabilityLabel)}</div>
+      <ul>
+        ${contact.availability.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+      </ul>
+    </section>
+    <section class="contact-copy">
+      <div class="label">${escapeHtml(contact.footerLabel)}</div>
+      <p class="footer-mark">${escapeHtml(person.name)}</p>
+      <p>&copy; ${escapeHtml(profile.site.year)}</p>
+    </section>
+  `;
+}
+
+function normalizeProject(repo) {
+  return {
+    name: repo.name,
+    title: formatRepoName(repo.name),
+    html_url: repo.html_url,
+    description: repo.description || "Public GitHub project by Vasudevan Sriram.",
+    language: repo.language || "Code",
+    pushed_at: repo.pushed_at || repo.updated_at,
+    stars: repo.stargazers_count || 0,
+    forks: repo.forks_count || 0
+  };
+}
+
+function projectIsVisible(repo) {
+  const excluded = profile.work.excludedRepositories.map((name) => name.toLowerCase());
+  return !excluded.includes(String(repo.name).toLowerCase()) && !repo.archived;
+}
+
+function renderProjects(projects, fromGitHub) {
+  const visibleProjects = projects.map(normalizeProject);
+  state.projects = visibleProjects;
+  elements.workKicker.textContent = profile.work.kicker;
+  elements.workTitle.textContent = profile.work.title;
+  elements.projectStatus.textContent = fromGitHub
+    ? `${profile.work.sourceLabel} Last refreshed from GitHub.`
+    : `${profile.work.sourceLabel} Showing bundled fallback while GitHub loads.`;
+  elements.projectGrid.innerHTML = visibleProjects.map((project) => `
+    <article class="project-card">
+      <div class="project-meta">
+        <span>${escapeHtml(project.language)}</span>
+        <span>Updated ${escapeHtml(formatDate(project.pushed_at))}</span>
+      </div>
+      <h3>${escapeHtml(project.title)}</h3>
+      <p>${escapeHtml(project.description)}</p>
+      <a class="project-link" href="${escapeHtml(project.html_url)}" target="_blank" rel="noreferrer">
+        ${icon("external")}<span>View repository</span>
+      </a>
+    </article>
+  `).join("");
+}
+
+async function loadGitHubProjects() {
+  const endpoint = `https://api.github.com/users/${profile.work.githubUser}/repos?per_page=100&sort=updated`;
+  try {
+    const response = await fetch(endpoint, { headers: { Accept: "application/vnd.github+json" } });
+    if (!response.ok) {
+      throw new Error("GitHub responded with " + response.status);
+    }
+    const repos = await response.json();
+    const projects = repos.filter(projectIsVisible);
+    if (projects.length) {
+      renderProjects(projects, true);
+    }
+  } catch (error) {
+    elements.projectStatus.textContent = `${profile.work.sourceLabel} GitHub refresh unavailable; showing bundled fallback.`;
+  }
+}
+
+function renderSocialRail(person) {
+  const links = [
+    { href: person.linkedin, label: "LinkedIn", icon: "linkedin" },
+    { href: person.whatsapp, label: "WhatsApp", icon: "whatsapp" },
+    { href: person.github, label: "GitHub", icon: "github" },
+    { href: "mailto:" + person.email, label: "Email", icon: "mail" }
+  ];
+
+  elements.socialRail.innerHTML = links.map((item) => `
+    <a class="rail-link" href="${escapeHtml(item.href)}" target="${item.href.startsWith("http") ? "_blank" : "_self"}" rel="noreferrer" aria-label="${escapeHtml(item.label)}">
+      ${icon(item.icon)}
+    </a>
+  `).join("");
+}
+
+function addMessage(role, text) {
+  const row = document.createElement("div");
+  row.className = "message-row " + role;
+  const bubble = document.createElement("div");
+  bubble.className = "message-bubble";
+  bubble.textContent = text;
+  row.appendChild(bubble);
+  elements.chatLog.appendChild(row);
+  elements.chatLog.scrollTop = elements.chatLog.scrollHeight;
+}
+
+function setChatStatus(message, isError) {
+  elements.chatStatus.textContent = message;
+  elements.chatStatus.style.color = isError ? "#ffb59b" : "";
+}
+
+function summarizeProjects() {
+  if (!state.projects.length) {
+    return "I do not have GitHub project data loaded yet. The project section will refresh from GitHub when the connection is available.";
+  }
+  return "Current GitHub projects shown in Signature Work:\n" + state.projects
+    .map((project) => `- ${project.title}: ${project.description} (${project.language})`)
+    .join("\n");
+}
+
+function searchPortfolio(message) {
+  const text = message.toLowerCase();
+  const entries = [
+    ...profile.about.paragraphs.map((content) => ({ label: "About", content })),
+    { label: "Current role", content: `${profile.experience.lead.role} at ${profile.experience.lead.company}: ${profile.experience.lead.summary}` },
+    ...profile.experience.items.map((item) => ({ label: item.company, content: `${item.role}: ${item.summary}` })),
+    ...state.projects.map((project) => ({ label: project.title, content: `${project.description} ${project.language}` }))
+  ];
+  const terms = text.split(/[^a-z0-9+]+/).filter((term) => term.length > 2);
+  const matches = entries
+    .map((entry) => ({
+      entry,
+      score: terms.reduce((total, term) => total + (entry.content.toLowerCase().includes(term) ? 1 : 0), 0)
+    }))
+    .filter((match) => match.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3);
+
+  if (!matches.length) {
+    return profile.ask.responses.default;
+  }
+
+  return matches
+    .map((match) => `${match.entry.label}: ${match.entry.content}`)
+    .join("\n\n");
+}
+
+function buildAssistantAnswer(message) {
+  const text = message.toLowerCase();
+  const responses = profile.ask.responses;
+
+  if (text.includes("project") || text.includes("github") || text.includes("repo") || text.includes("repository")) {
+    return summarizeProjects();
+  }
+  if (text.includes("strength") || text.includes("core") || text.includes("skill")) {
+    return responses.strengths;
+  }
+  if (text.includes("bny") || text.includes("vice president") || text.includes("lead analyst") || text.includes("experience")) {
+    return responses.bny;
+  }
+  if (text.includes("ai") || text.includes("agentic") || text.includes("automation strategy")) {
+    return responses.ai;
+  }
+  if (text.includes("uipath") || text.includes("rpa") || text.includes("bot")) {
+    return responses.uipath;
+  }
+  if (text.includes("contact") || text.includes("email") || text.includes("phone") || text.includes("reach")) {
+    return responses.contact;
+  }
+  return searchPortfolio(message);
+}
+
+async function replyToAssistant(message) {
+  if (state.chatLocked) {
+    return;
+  }
+  state.chatLocked = true;
+  setChatStatus("Assistant is reading the portfolio...");
+  await new Promise((resolve) => window.setTimeout(resolve, 380));
+  addMessage("assistant", buildAssistantAnswer(message));
+  setChatStatus("Assistant ready.");
+  state.chatLocked = false;
+}
+
+function bootstrapChat() {
+  addMessage("assistant", "Hi, I am Vasudevan's portfolio assistant. Ask about AI, automation, UiPath, experience, leadership, contact details, or the live GitHub projects.");
+  setChatStatus("Assistant ready.");
+
+  elements.suggestionList.addEventListener("click", async (event) => {
+    const button = event.target.closest(".suggestion-chip");
+    if (!button) {
+      return;
+    }
+    elements.chatInput.value = button.textContent;
+    await handleChatSubmit();
+  });
+
+  elements.chatForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    await handleChatSubmit();
+  });
+
+  elements.resetChat.addEventListener("click", () => {
+    elements.chatLog.innerHTML = "";
+    addMessage("assistant", "Hi, I am Vasudevan's portfolio assistant. Ask about AI, automation, UiPath, experience, leadership, contact details, or the live GitHub projects.");
+    setChatStatus("Conversation reset.");
+  });
+
+  async function handleChatSubmit() {
+    const message = elements.chatInput.value.trim();
+    if (!message || state.chatLocked) {
+      return;
+    }
+    addMessage("user", message);
+    elements.chatInput.value = "";
+    await replyToAssistant(message);
+  }
+}
+
+function setupRevealObserver() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+      }
+    });
+  }, { threshold: 0.18 });
+
+  document.querySelectorAll(".reveal").forEach((element) => {
+    if (element.id !== "home") {
+      observer.observe(element);
+    }
+  });
+}
+
+function setupMobileNav() {
+  elements.menuToggle.addEventListener("click", () => {
+    const isExpanded = elements.menuToggle.getAttribute("aria-expanded") === "true";
+    elements.menuToggle.setAttribute("aria-expanded", String(!isExpanded));
+    document.body.classList.toggle("nav-open", !isExpanded);
+  });
+
+  elements.siteNav.addEventListener("click", (event) => {
+    if (event.target.matches("a")) {
+      elements.menuToggle.setAttribute("aria-expanded", "false");
+      document.body.classList.remove("nav-open");
+    }
+  });
+}
+
+function setupResumeLinks() {
+  elements.resumeRail.href = resumeHref;
+  elements.resumeRail.download = "Vasudevan_Sriram_Resume.pdf";
+}
+
+function setupStarfield() {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+  const canvas = elements.starfield;
+  const context = canvas.getContext("2d");
+  const stars = [];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    stars.length = 0;
+    const count = Math.max(90, Math.floor(window.innerWidth / 15));
+    for (let index = 0; index < count; index += 1) {
+      stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: Math.random() * 1.5 + 0.2,
+        speed: Math.random() * 0.32 + 0.05,
+        alpha: Math.random() * 0.5 + 0.2
+      });
+    }
+  }
+
+  function tick() {
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    for (const star of stars) {
+      star.y += star.speed;
+      if (star.y > canvas.height) {
+        star.y = -2;
+      }
+      context.beginPath();
+      context.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+      context.fillStyle = "rgba(255,255,255," + star.alpha + ")";
+      context.fill();
+    }
+    window.requestAnimationFrame(tick);
+  }
+
+  resize();
+  tick();
+  window.addEventListener("resize", resize);
+}
+
+renderProfileData();
+bootstrapChat();
+loadGitHubProjects();
+setupRevealObserver();
+setupMobileNav();
+setupResumeLinks();
+setupStarfield();
+  </script>
+</body>
+</html>
